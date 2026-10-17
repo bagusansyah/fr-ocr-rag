@@ -1,3 +1,9 @@
+# Python
 .env
 .venv/
 __pycache__/
+*.py[cod]
+
+# Raw dataset
+dataset/original/
+data/dataset/
