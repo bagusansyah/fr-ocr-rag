@@ -1,0 +1,4 @@
+﻿market_group,total_files,readable_pdfs,pdf_parse_errors,not_pdf_by_detection,unique_hashes,duplicate_file_copies,mime_breakdown
+IHSG,100,100,0,0,100,0,application/pdf=100
+NASDAQ,100,75,0,25,100,100,application/pdf=75; application/vnd.openxmlformats-officedocument.wordprocessingml.document=4; message/rfc822=21
+SP500,100,75,0,25,100,100,application/pdf=75; application/vnd.openxmlformats-officedocument.wordprocessingml.document=4; message/rfc822=21
