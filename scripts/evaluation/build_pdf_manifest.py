@@ -45,8 +45,8 @@ def main() -> int:
         val = validation_index.get((sha, filename), {})
         raw_path = (row.get("relative_path") or row.get("file_path") or "").strip()
         relpath = normalize_path(raw_path, filename)
-        exists_value = (val.get("file_exists") or "").strip().lower()
-        exists = exists_value in {"true", "1", "yes"} if exists_value else (root / relpath).is_file()
+        # Check the current local checkout, rather than trusting the historical audit flag.
+        exists = (root / relpath).is_file()
         pdfs.append({
             "document_id": "doc_" + sha[:16] if sha else "",
             "sha256": sha,
@@ -57,7 +57,7 @@ def main() -> int:
             "read_status": (val.get("read_status") or "NOT_VALIDATED").strip(),
             "content_status": (val.get("content_status") or "NOT_VALIDATED").strip(),
             "file_exists": str(exists).lower(), "is_hash_duplicate": "false",
-            "duplicate_market_groups": "", "evaluation_included": "false", "exclusion_reason": ""
+            "duplicate_market_groups": "", "evaluation_included": "false", "exclusion_reason": "", "review_note": ""
         })
     if not pdfs:
         raise ValueError("No PDF rows found; inspect the Phase 1 audit schema.")
@@ -79,12 +79,12 @@ def main() -> int:
         if not included:
             representative["exclusion_reason"] = "SOURCE_FILE_NOT_FOUND"
         elif representative["content_status"] == "NO_TEXT":
-            representative["exclusion_reason"] = "REQUIRES_OCR_OR_VISUAL_REVIEW_FOR_TEXT_BASELINE"
+            representative["review_note"] = "REQUIRES_OCR_OR_VISUAL_REVIEW_FOR_TEXT_BASELINE"
         manifest.append(representative)
     for row in pdfs:
         if not row["sha256"]:
             row["exclusion_reason"] = "MISSING_SHA256"
-    fields = ["document_id","sha256","market_group","filename","relative_path","extension","mime_type","size_bytes","page_count","text_chars","read_status","content_status","file_exists","is_hash_duplicate","duplicate_market_groups","evaluation_included","exclusion_reason"]
+    fields = ["document_id","sha256","market_group","filename","relative_path","extension","mime_type","size_bytes","page_count","text_chars","read_status","content_status","file_exists","is_hash_duplicate","duplicate_market_groups","evaluation_included","exclusion_reason","review_note"]
     out_dir = root / "reports/evaluation"
     out_dir.mkdir(parents=True, exist_ok=True)
     def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
