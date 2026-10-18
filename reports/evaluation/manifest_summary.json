@@ -1,4 +1,18 @@
 {
-  "status": "not_generated",
-  "note": "Run scripts/evaluation/build_pdf_manifest.py locally to generate the manifest from Phase 1 audit CSVs."
+  "scope": "PDF only",
+  "source_inventory_rows": 300,
+  "pdf_file_paths": 250,
+  "unique_pdf_hashes": 175,
+  "duplicate_pdf_paths_beyond_first_copy": 75,
+  "pdf_rows_missing_sha256": 0,
+  "manifest_rows": 175,
+  "included_rows": 175,
+  "content_status": {
+    "TEXT_FOUND": 248,
+    "NO_TEXT": 2
+  },
+  "file_exists": {
+    "true": 250
+  },
+  "note": "Inventory preparation only; no ground truth or RAG quality scores are generated."
 }

@@ -1,0 +1,11 @@
+# PDF extraction and optional OCR fallback
+PyMuPDF>=1.24,<2
+Pillow>=10,<13
+pytesseract>=0.3.13,<1
+
+# Persistent vector store and local multilingual text embeddings
+chromadb>=1.0,<2
+sentence-transformers>=3.0,<6
+
+# Test runner
+pytest>=8,<9
