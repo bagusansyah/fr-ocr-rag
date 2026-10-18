@@ -1,0 +1,4 @@
+{
+  "status": "not_generated",
+  "note": "Run scripts/evaluation/build_pdf_manifest.py locally to generate the manifest from Phase 1 audit CSVs."
+}
