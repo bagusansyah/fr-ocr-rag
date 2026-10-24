@@ -1,0 +1,22 @@
+{
+  "run_id": "20261022T112833Z",
+  "tasks_total": 25,
+  "tasks_scored": 25,
+  "tasks_failed": 0,
+  "scope": "global",
+  "top_k": 5,
+  "collection": "text_rag_pages",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "ground_truth_path": "/run/media/sug/D/SEMESTER 7/Tugas Akhir/Source Code/visual-rag-ta/reports/evaluation/ground_truth_pilot.csv",
+  "latency_scope": "query embedding, vector search, and evidence fetch; model loading excluded",
+  "mean_precision_at_k": 0.08,
+  "mean_recall_at_k": 0.4,
+  "mean_f1_at_k": 0.13333333333333336,
+  "mean_reciprocal_rank": 0.33553016306755157,
+  "mean_hit_at_k": 0.4,
+  "mean_query_latency_ms": 921.2995999999999,
+  "metric_unit": "unique document-page",
+  "ranking_rule": "best matching chunk distance per unique page",
+  "relevance_rule": "document_id and page_number match gold evidence",
+  "metric_note": "One annotated gold page per task. Validate annotation coverage and metric definitions before final thesis reporting."
+}

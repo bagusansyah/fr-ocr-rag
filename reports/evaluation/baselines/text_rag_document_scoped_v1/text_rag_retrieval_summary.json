@@ -1,0 +1,20 @@
+{
+  "run_id": "20261020T062037Z",
+  "tasks_total": 25,
+  "tasks_scored": 25,
+  "tasks_failed": 0,
+  "top_k": 5,
+  "collection": "text_rag_pages",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "latency_scope": "query embedding + vector search; model loading excluded",
+  "ground_truth_path": "/run/media/sug/D/BACKUP/linux/DATA/SEMESTER 7/Tugas Akhir/Source Code/visual-rag-ta/reports/evaluation/ground_truth_pilot.csv",
+  "mean_precision_at_k": 0.08,
+  "mean_recall_at_k": 0.4,
+  "mean_f1_at_k": 0.13333333333333336,
+  "mean_reciprocal_rank": 0.22773727422003284,
+  "mean_hit_at_k": 0.4,
+  "mean_query_latency_ms": 148.4608,
+  "metric_unit": "unique document-page evidence",
+  "relevance_rule": "Retrieved document_id and page_number must match the annotated evidence.",
+  "metric_note": "Pilot proxy using one annotated evidence page per task. Validate metric definitions before thesis reporting."
+}

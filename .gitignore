@@ -3,7 +3,20 @@
 .venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
 
-# Raw dataset
+# Raw dataset & vector db
 dataset/original/
 data/dataset/
+data/vector_db/data/visual_pages/
+
+# Local secrets, datasets, caches, and generated indexes
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+data/
+dataset/

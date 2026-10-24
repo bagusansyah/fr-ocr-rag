@@ -1,0 +1,5 @@
+project-includes = ["src", "scripts", "tests"]
+search-path = ["src"]
+python-interpreter-path = ".venv/bin/python"
+python-platform = "linux"
+python-version = "3.14"

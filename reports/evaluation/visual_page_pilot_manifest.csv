@@ -1,0 +1,14 @@
+document_id,source_filename,source_path,page_number,image_path,image_width,image_height,render_dpi,evidence_type
+doc_0c0f9f38221a9738,31.ar.en.2025.pdf.html,dataset/original/nasdaq/31.ar.en.2025.pdf.html,1,data/visual_pages/pilot/doc_0c0f9f38221a9738/page_0001.jpg,1224,1584,144,page_image
+doc_0c0f9f38221a9738,31.ar.en.2025.pdf.html,dataset/original/nasdaq/31.ar.en.2025.pdf.html,35,data/visual_pages/pilot/doc_0c0f9f38221a9738/page_0035.jpg,1224,1584,144,page_image
+doc_0daf5368fb7ee2ea,LAPORAN-PUBLIKASI-NOV-2022.pdf,dataset/original/ihsg/LAPORAN-PUBLIKASI-NOV-2022.pdf,1,data/visual_pages/pilot/doc_0daf5368fb7ee2ea/page_0001.jpg,1191,1684,144,page_image
+doc_48f9f1d95bb5352a,LAPORAN-PUBLIKASI-AUG.pdf,dataset/original/ihsg/LAPORAN-PUBLIKASI-AUG.pdf,1,data/visual_pages/pilot/doc_48f9f1d95bb5352a/page_0001.jpg,1224,1584,144,page_image
+doc_4ee59f86e5c89e66,ELI LILLY  2023 Annual Report.pdf,dataset/original/nasdaq/ELI LILLY  2023 Annual Report.pdf,49,data/visual_pages/pilot/doc_4ee59f86e5c89e66/page_0049.jpg,1224,1584,144,page_image
+doc_4ee59f86e5c89e66,ELI LILLY  2023 Annual Report.pdf,dataset/original/nasdaq/ELI LILLY  2023 Annual Report.pdf,64,data/visual_pages/pilot/doc_4ee59f86e5c89e66/page_0064.jpg,1224,1584,144,page_image
+doc_63196177ef83756d,Amazon-2025-Annual-Report.pdf,dataset/original/nasdaq/Amazon-2025-Annual-Report.pdf,8,data/visual_pages/pilot/doc_63196177ef83756d/page_0008.jpg,1188,1548,144,page_image
+doc_85571360fab2c1a9,2025-cisco-full-annual-report.pdf,dataset/original/nasdaq/2025-cisco-full-annual-report.pdf,54,data/visual_pages/pilot/doc_85571360fab2c1a9/page_0054.jpg,1189,1549,144,page_image
+doc_90d58cd75481dbe0,BAC+2022+Annual+Report.pdf,dataset/original/nasdaq/BAC+2022+Annual+Report.pdf,93,data/visual_pages/pilot/doc_90d58cd75481dbe0/page_0093.jpg,1224,1584,144,page_image
+doc_bb4d69171d30bb42,LAPORAN-PUBLIKASI-BULAN-OKT-2022.pdf,dataset/original/ihsg/LAPORAN-PUBLIKASI-BULAN-OKT-2022.pdf,1,data/visual_pages/pilot/doc_bb4d69171d30bb42/page_0001.jpg,1224,1584,144,page_image
+doc_c0294f44e8428261,1778677674968_original_TLKM-2025AR-fullbook-54-00-hires.pdf,dataset/original/ihsg/1778677674968_original_TLKM-2025AR-fullbook-54-00-hires.pdf,155,data/visual_pages/pilot/doc_c0294f44e8428261/page_0155.jpg,1191,1684,144,page_image
+doc_d63c681c268cad21,Monthly-Report-May-ID.pdf,dataset/original/ihsg/Monthly-Report-May-ID.pdf,1,data/visual_pages/pilot/doc_d63c681c268cad21/page_0001.jpg,1224,1584,144,page_image
+doc_d63c681c268cad21,Monthly-Report-May-ID.pdf,dataset/original/ihsg/Monthly-Report-May-ID.pdf,2,data/visual_pages/pilot/doc_d63c681c268cad21/page_0002.jpg,1224,1584,144,page_image

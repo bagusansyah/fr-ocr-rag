@@ -83,7 +83,7 @@ def chunk_page_text(
                 document_id=document_id,
                 source_filename=source_filename,
                 source_path=source_path,
-                page_number=int(page_number),
+                page_number=page_number,
                 chunk_index=index,
                 text=fragment,
             ))
@@ -105,9 +105,9 @@ def _ocr_page(page: Any, lang: str = "eng+ind") -> str:
         ) from exc
 
     pix = page.get_pixmap(matrix=__import__("fitz").Matrix(2, 2), alpha=False)
-    image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+    image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     try:
-        return pytesseract.image_to_string(image, lang=lang)
+        return str(pytesseract.image_to_string(image, lang=lang))
     except Exception as exc:
         raise RuntimeError(
             f"OCR gagal pada halaman PDF {page.number + 1}. Periksa instalasi Tesseract "
@@ -130,7 +130,8 @@ def extract_pdf_pages(
 
     with fitz.open(pdf_path) as document:
         for page_idx, page in enumerate(document, start=1):
-            native_text = page.get_text("text") or ""
+            raw_text = page.get_text("text")
+            native_text = str(raw_text) if raw_text else ""
             text = native_text
             extraction_method = "native_text"
             if enable_ocr and len(native_text.strip()) < ocr_min_chars:
@@ -193,7 +194,8 @@ def _read_manifest(manifest_path: Path, root: Path, ground_truth_path: Path | No
     # Prevent duplicate content identities from being indexed twice.
     unique: dict[str, dict[str, Any]] = {}
     for row in selected:
-        unique.setdefault(row["document_id"], row)
+        doc_id = str(row["document_id"])
+        unique.setdefault(doc_id, row)
     return list(unique.values())
 
 
@@ -231,7 +233,7 @@ def build_text_index(
         metadata={"hnsw:space": "cosine", "embedding_model": embedding_model},
     )
 
-    totals = {"documents": len(selected), "pages": 0, "chunks": 0, "ocr_pages": 0, "empty_pages": 0}
+    totals: dict[str, Any] = {"documents": len(selected), "pages": 0, "chunks": 0, "ocr_pages": 0, "empty_pages": 0}
     for document in selected:
         chunks: list[TextChunk] = []
         for page in extract_pdf_pages(Path(document["absolute_path"]), enable_ocr=enable_ocr, ocr_lang=ocr_lang):
@@ -297,15 +299,19 @@ def query_text_index(
         return []
     embedding = model.encode([query], convert_to_numpy=True, normalize_embeddings=True)[0].tolist()
     result = collection.query(
-        query_embeddings=[embedding], n_results=min(top_k, count), include=["documents", "metadatas", "distances", "ids"],
+        query_embeddings=[embedding], n_results=min(top_k, count), include=["documents", "metadatas", "distances"],
     )
+    ids = (result.get("ids") or [[]])[0]
+    metadatas = (result.get("metadatas") or [[]])[0]
+    documents = (result.get("documents") or [[]])[0]
+    distances = (result.get("distances") or [[]])[0]
     records = []
-    for i, chunk_id in enumerate(result["ids"][0]):
-        metadata = result["metadatas"][0][i] or {}
+    for i, chunk_id in enumerate(ids):
+        metadata = metadatas[i] if i < len(metadatas) and metadatas[i] is not None else {}
         records.append({
             "chunk_id": chunk_id,
-            "text": result["documents"][0][i],
-            "distance": result["distances"][0][i],
+            "text": documents[i] if i < len(documents) else "",
+            "distance": distances[i] if i < len(distances) else 0.0,
             **metadata,
         })
     return records
