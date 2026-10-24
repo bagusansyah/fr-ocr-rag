@@ -13,7 +13,11 @@ dependencies = [
     "Pillow>=10,<13",
     "pytesseract>=0.3.13,<1",
     "chromadb>=1.0,<2",
-    "sentence-transformers>=3.0,<6",
+    "sentence-transformers==5.7.0",
+    "transformers==5.20.2",
+    "huggingface-hub==2.2.0",
+    "tokenizers==0.23.3",
+    "safetensors==0.8.0",
 ]
 
 [tool.setuptools.packages.find]
