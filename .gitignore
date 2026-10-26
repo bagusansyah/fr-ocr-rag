@@ -20,3 +20,74 @@ __pycache__/
 *.py[cod]
 data/
 dataset/
+
+# --- Local secrets ---
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+
+# --- Python environments and caches ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Editors and operating-system files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Local logs and temporary files ---
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# --- Generated data and indexes ---
+data/
+dataset/original/
+**/chroma_db/
+**/faiss_index/
+**/vector_store/
+**/embeddings/
+**/checkpoints/
+**/model_cache/
+
+# --- Local virtual environments ---
+.venv-local/
+.venv/
+venv/
+
+# --- Generated experiment artifacts (archive on Google Drive) ---
+reports/evaluation/answer_generation_*/
+reports/evaluation/paired_answer_generation_*/
+reports/evaluation/full_corpus_retrieval_audit_*/
+reports/evaluation/offline_audit_*/
+reports/evaluation/metrics_v2/
+reports/evaluation/hybrid_top50/
+reports/evaluation/hybrid_rrf/
+reports/evaluation/hybrid_bm25_rrf_175/
+reports/evaluation/text_rag_175_document_scope/
+reports/evaluation/text_rag_175_vs_pilot_gt/
+reports/evaluation/visual_encoder_pilot/
+reports/evaluation/visual_retrieval_full_pilot/
+reports/evaluation/visual_score_fusion/
+reports/evaluation/visual_two_stage/
+reports/final_experiment_20261025Tphase3/
+reports/audit/full_crosscheck_*/
+reports/audit/final_article_metrics/
+
+reports*/
+# Ignore all experiment reports
+/reports/

@@ -14,3 +14,11 @@ Outputs:
 - `reports/evaluation/manifest_summary.json`: inventory and validation summary.
 
 The script uses the Python standard library and never modifies source documents. Ground-truth and result templates are populated after annotation and system integration.
+
+## Answer-generation evaluation
+
+The answer-generation artifacts are kept separate from retrieval-only artifacts:
+
+- [Answer-generation evaluation artifacts](answer_generation_evaluation/README.md)
+
+They report ANLS and Answer Token F1 only from successful existing API responses. Failed requests are counted separately, and no API requests are made while building the artifacts.
